@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공부파워!! 뽀모도로 타이머</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="mode-study">
+  <main class="app">
+    <nav class="nav">
+      <a href="index.html" class="active">타이머</a>
+      <a href="today.html">오늘의 할 일</a>
+    </nav>
+    <header>
+      <h1>공부파워!!</h1>
+      <p class="subtitle">25분 집중하고 5분 쉬어요</p>
+    </header>
+
+    <div class="mode-tabs" role="tablist">
+      <button type="button" class="tab" data-mode="study" role="tab">공부 시간</button>
+      <button type="button" class="tab" data-mode="break" role="tab">쉬는 시간</button>
+    </div>
+
+    <section class="timer-card">
+      <div class="ring">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="ring-bg" cx="100" cy="100" r="90"></circle>
+          <circle class="ring-fg" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="ring-text">
+          <div id="time" class="time" aria-live="off">25:00</div>
+          <div id="mode-label" class="mode-label">집중!</div>
+        </div>
+      </div>
+
+      <label class="subject">
+        과목
+        <select id="subject-select"></select>
+      </label>
+
+      <div class="controls">
+        <button type="button" id="start" class="btn primary">시작</button>
+        <button type="button" id="reset" class="btn">처음부터</button>
+        <button type="button" id="skip" class="btn">건너뛰기</button>
+      </div>
+    </section>
+
+    <section class="stats">
+      <p>오늘 완료한 공부: <strong id="count">0</strong>번</p>
+      <div id="dots" class="dots" aria-hidden="true"></div>
+    </section>
+
+    <label class="sound-toggle">
+      <input type="checkbox" id="sound" checked> 끝나면 알림음 울리기
+    </label>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/timer.js"></script>
+</body>
+</html>
