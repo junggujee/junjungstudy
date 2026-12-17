@@ -100,3 +100,7 @@ header h1 { margin: 0; font-size: 2rem; color: var(--accent); }
 .subject { display: block; margin-bottom: 16px; color: var(--muted); font-size: .95rem; }
 .subject select { font: inherit; margin-left: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid #ddd; }
 .subject:has(select:empty) { display: none; }
+
+.nav { display: flex; gap: 16px; justify-content: center; margin-bottom: 16px; }
+.nav a { color: var(--muted); text-decoration: none; font-weight: 600; padding: 4px 2px; }
+.nav a.active { color: var(--accent); border-bottom: 2px solid var(--accent); }
