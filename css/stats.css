@@ -28,6 +28,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
 .viz-root { background: var(--surface-0); color: var(--text-primary); min-height: 100vh; padding: 24px 16px 48px; max-width: 960px; margin: 0 auto; }
+.nav { display: flex; gap: 16px; justify-content: center; margin-bottom: 16px; }
+.nav a { color: var(--text-secondary); text-decoration: none; font-weight: 600; padding: 4px 2px; }
+.nav a.active { color: var(--text-primary); border-bottom: 2px solid var(--series-1); }
 .muted { color: var(--text-secondary); font-weight: 400; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
