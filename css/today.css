@@ -1,0 +1,53 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  background: #f4f6fb;
+  color: #1f2430;
+}
+.top {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  padding: 14px 20px; background: #fff; border-bottom: 1px solid #e3e7f0;
+}
+.top h1 { margin: 0; font-size: 20px; color: #4a5bd4; }
+.top nav a { margin-left: 14px; color: #5b6475; text-decoration: none; font-weight: 600; }
+.top nav a.active { color: #4a5bd4; border-bottom: 2px solid #4a5bd4; }
+main { max-width: 640px; margin: 0 auto; padding: 16px; }
+.date-line { color: #5b6475; margin: 4px 0 12px; }
+.card {
+  background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(20, 30, 60, .08);
+}
+.card h2 { margin: 0 0 12px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.badge { font-size: 13px; background: #eef0fd; color: #4a5bd4; padding: 2px 8px; border-radius: 99px; }
+.row { display: flex; gap: 6px; margin: 10px 0; flex-wrap: wrap; align-items: center; }
+.row.small { font-size: 14px; color: #5b6475; }
+input, select, button { font: inherit; padding: 8px 10px; border-radius: 8px; border: 1px solid #cfd5e3; }
+input[type=text] { flex: 1; min-width: 140px; }
+input[type=number] { width: 80px; }
+button { background: #4a5bd4; color: #fff; border: none; cursor: pointer; font-weight: 600; }
+button:hover { background: #3a49b8; }
+button.link { background: none; color: #4a5bd4; padding: 4px 0; font-weight: 500; }
+button.icon { background: none; color: #a0a7b5; padding: 2px 6px; margin-left: auto; }
+button.icon:hover { color: #d64545; }
+.bar { height: 6px; background: #eceff5; border-radius: 99px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: #34b37b; transition: width .3s; }
+.todo-list, .totals, .sessions { list-style: none; padding: 0; margin: 8px 0; }
+.todo-list li {
+  display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid #f0f2f7;
+}
+.todo-list input[type=checkbox] { width: 18px; height: 18px; accent-color: #34b37b; }
+.todo-list li.done .text { text-decoration: line-through; color: #a0a7b5; }
+.tag { font-size: 12px; background: #fff4e0; color: #b7791f; padding: 1px 6px; border-radius: 6px; }
+.empty { color: #a0a7b5; font-size: 14px; margin: 8px 0; }
+.stopwatch {
+  display: flex; align-items: center; gap: 10px; padding: 12px; background: #f7f8fd; border-radius: 10px;
+}
+.sw-time { font-variant-numeric: tabular-nums; font-size: 22px; font-weight: 700; flex: 1; text-align: center; }
+#sw-toggle.running { background: #d64545; }
+.totals li { display: grid; grid-template-columns: 70px 1fr 90px; align-items: center; gap: 8px; padding: 6px 0; }
+.totals .track { height: 10px; background: #eceff5; border-radius: 99px; overflow: hidden; }
+.totals .fill { display: block; height: 100%; background: #4a5bd4; border-radius: 99px; }
+.totals .min { text-align: right; font-variant-numeric: tabular-nums; color: #5b6475; }
+.sessions li { display: flex; align-items: center; font-size: 14px; color: #5b6475; padding: 4px 0; white-space: pre; }
+details summary { cursor: pointer; color: #5b6475; font-size: 14px; margin-top: 6px; }
