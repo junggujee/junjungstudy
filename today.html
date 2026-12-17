@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>오늘 공부 · 공부파워!!</title>
+  <link rel="stylesheet" href="css/today.css" />
+</head>
+<body>
+  <header class="top">
+    <h1>공부파워!!</h1>
+    <nav>
+      <a href="index.html">타이머</a>
+      <a href="today.html" class="active">오늘 공부</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="date-line" id="date-line"></p>
+
+    <section class="card" id="todo-card">
+      <h2>오늘의 할 일 <span class="badge" id="todo-progress">0/0</span></h2>
+      <div class="bar"><div class="bar-fill" id="todo-bar"></div></div>
+      <form id="todo-form" class="row">
+        <input id="todo-input" type="text" placeholder="예: 수학 문제집 30~35쪽" maxlength="80" autocomplete="off" />
+        <select id="todo-subject" aria-label="과목"></select>
+        <button type="submit">추가</button>
+      </form>
+      <ul id="todo-list" class="todo-list"></ul>
+      <p class="empty" id="todo-empty">아직 할 일이 없어요. 오늘 할 일을 적어 보세요!</p>
+      <button type="button" class="link" id="todo-carry">어제 못 한 일 가져오기</button>
+    </section>
+
+    <section class="card" id="log-card">
+      <h2>과목별 공부 시간 <span class="badge" id="log-total">0분</span></h2>
+
+      <div class="stopwatch">
+        <select id="subject-select" aria-label="공부할 과목"></select>
+        <span class="sw-time" id="sw-time">00:00:00</span>
+        <button type="button" id="sw-toggle">시작</button>
+      </div>
+
+      <form id="manual-form" class="row small">
+        <span>직접 기록:</span>
+        <select id="manual-subject" aria-label="과목"></select>
+        <input id="manual-minutes" type="number" min="1" max="600" placeholder="분" />
+        <button type="submit">추가</button>
+      </form>
+
+      <ul id="subject-totals" class="totals"></ul>
+      <p class="empty" id="log-empty">오늘 기록이 아직 없어요.</p>
+
+      <details>
+        <summary>오늘 기록 자세히 보기</summary>
+        <ul id="session-list" class="sessions"></ul>
+      </details>
+
+      <form id="subject-form" class="row small">
+        <input id="subject-input" type="text" placeholder="새 과목 이름" maxlength="20" />
+        <button type="submit">과목 추가</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/today.js"></script>
+</body>
+</html>
