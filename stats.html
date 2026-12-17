@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>주간 공부 통계 · 공부파워!!</title>
+  <link rel="stylesheet" href="css/stats.css" />
+</head>
+<body>
+  <main class="viz-root">
+    <header class="top">
+      <h1>주간 공부 통계</h1>
+      <div class="week-nav" role="group" aria-label="주 이동">
+        <button id="prevWeek" type="button" aria-label="지난주">◀</button>
+        <span id="weekLabel" aria-live="polite"></span>
+        <button id="nextWeek" type="button" aria-label="다음 주">▶</button>
+        <button id="thisWeek" type="button">이번 주</button>
+      </div>
+    </header>
+
+    <section class="tiles" aria-label="요약">
+      <div class="tile"><div class="tile-label">이번 주 총 공부 시간</div><div class="tile-value" id="kpiTotal">-</div><div class="tile-sub" id="kpiDelta"></div></div>
+      <div class="tile"><div class="tile-label">하루 평균</div><div class="tile-value" id="kpiAvg">-</div><div class="tile-sub">공부한 날 기준</div></div>
+      <div class="tile"><div class="tile-label">가장 많이 한 과목</div><div class="tile-value" id="kpiTop">-</div><div class="tile-sub" id="kpiTopSub"></div></div>
+      <div class="tile"><div class="tile-label">공부한 날</div><div class="tile-value" id="kpiDays">-</div><div class="tile-sub">7일 중</div></div>
+    </section>
+
+    <div id="empty" class="empty" hidden>
+      <p>이번 주에는 아직 공부 기록이 없어요.</p>
+      <button id="loadSample" type="button">예시 데이터로 미리 보기</button>
+    </div>
+
+    <section class="card" id="weekdayCard">
+      <h2>요일별 공부 시간 <span class="muted">(과목별 누적)</span></h2>
+      <div class="legend" id="legend"></div>
+      <div class="chart" id="weekdayChart"></div>
+    </section>
+
+    <section class="card" id="subjectCard">
+      <h2>과목별 합계</h2>
+      <div class="chart" id="subjectChart"></div>
+    </section>
+
+    <section class="card">
+      <details>
+        <summary>표로 보기</summary>
+        <div id="tableWrap"></div>
+      </details>
+    </section>
+
+    <p class="foot muted" id="sourceNote"></p>
+    <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+  </main>
+  <!-- 기록 스레드의 StudyStore (없으면 localStorage 를 직접 읽음) -->
+  <script src="js/storage.js"></script>
+  <script src="js/stats.js"></script>
+</body>
+</html>
